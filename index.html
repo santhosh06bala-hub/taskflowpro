@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro | Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">✦ TaskFlow<span>Pro</span></div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav>
+            <button class="nav-link active" data-filter="all">▦ Dashboard</button>
+            <button class="nav-link" data-filter="active">◷ My Tasks</button>
+            <button class="nav-link" data-filter="completed">✓ Completed</button>
+            <button class="nav-link" data-filter="upcoming">▣ Upcoming</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">SK</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">YOUR PRODUCTIVITY SPACE</p>
+                <h1>Dashboard <span>✦</span></h1>
+                <p class="subtitle">Plan smart. Work better. Achieve more.</p>
+            </div>
+
+            <button id="themeButton" class="theme-btn">☀ Light Mode</button>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card purple">
+                <div class="stat-top">Total Tasks <span>▦</span></div>
+                <h2 id="totalCount">0</h2>
+                <p>All your tasks</p>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-top">In Progress <span>◷</span></div>
+                <h2 id="activeCount">0</h2>
+                <p>Tasks to complete</p>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-top">Completed <span>✓</span></div>
+                <h2 id="completedCount">0</h2>
+                <p>Successfully finished</p>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-top">Overdue <span>!</span></div>
+                <h2 id="overdueCount">0</h2>
+                <p>Past due date</p>
+            </div>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="progress-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Overall Progress</h2>
+                    <p>Track your productivity</p>
+                </div>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </section>
+
+        <!-- TASK AREA -->
+        <section class="task-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Manage Your Tasks</h2>
+                    <p>Create and organize your daily activities.</p>
+                </div>
+            </div>
+
+            <form id="taskForm">
+
+                <input type="text" id="taskInput"
+                    placeholder="Enter your task..." required>
+
+                <select id="category">
+                    <option value="Personal">Personal</option>
+                    <option value="College">College</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="priority">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <input type="date" id="dueDate" aria-label="Due date">
+
+                <button type="submit" id="addButton">+ Create Task</button>
+
+            </form>
+
+            <!-- SEARCH AND SORT -->
+            <div class="toolbar">
+                <input type="search" id="searchInput"
+                    placeholder="⌕ Search your tasks...">
+
+                <select id="sortSelect" aria-label="Sort tasks">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="priority">Priority</option>
+                    <option value="date">Due Date</option>
+                </select>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filters">
+                <button class="filter active" data-filter="all">All Tasks</button>
+                <button class="filter" data-filter="active">Active</button>
+                <button class="filter" data-filter="completed">Completed</button>
+                <button class="filter" data-filter="upcoming">Upcoming</button>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+
+            <p id="emptyMessage">No tasks found. Create your first task!</p>
+
+        </section>
+
+        <!-- UPCOMING TASKS -->
+        <section class="upcoming-section">
+            <h2>Upcoming Deadlines</h2>
+            <p>Keep an eye on your next deadlines.</p>
+            <div id="upcomingList"></div>
+        </section>
+
+        <footer>
+            <p>✦ TaskFlow Pro | Stay focused, stay productive.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
